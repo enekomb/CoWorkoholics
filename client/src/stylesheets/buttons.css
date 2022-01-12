@@ -1,0 +1,73 @@
+.close-button {
+  width: 35px;
+  height: 35px;
+  /* box-shadow: 3px 10 10px 10px rgba(0, 0, 0, 0.25); */
+  border-radius: 0px;
+  background: #000000;
+  position: absolute;
+  display: block;
+  z-index: 200;
+  text-indent: -9999px;
+  /* border-radius: 60px; */
+  margin-left: 50vw;
+}
+.close-button:before,
+.close-button:after {
+  content: "";
+  width: 55%;
+  height: 2px;
+  background: #ffffff;
+  position: absolute;
+  top: 48%;
+  left: 22%;
+  -webkit-transform: rotate(45deg);
+  -moz-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  -o-transform: rotate(45deg);
+  transform: rotate(45deg);
+  -webkit-transition: all 0.3s ease-out;
+  -moz-transition: all 0.3s ease-out;
+  -ms-transition: all 0.3s ease-out;
+  -o-transition: all 0.3s ease-out;
+  transition: all 0.3s ease-out;
+}
+.close-button:after {
+  -webkit-transform: rotate(-45deg);
+  -moz-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  -o-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+  -webkit-transition: all 0.3s ease-out;
+  -moz-transition: all 0.3s ease-out;
+  -ms-transition: all 0.3s ease-out;
+  -o-transition: all 0.3s ease-out;
+  transition: all 0.3s ease-out;
+}
+.close-button:hover:before,
+.close-button:hover:after {
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -ms-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+.input-map {
+  background-color: #808080;
+  border: 0;
+  border-bottom: 0.2px solid rgb(70, 69, 69);
+  margin: 5px;
+  color: #000000;
+  font-size: small;
+}
+
+.input-map::placeholder { 
+  color: rgb(85, 84, 84);
+}
+
+#button-insert-event{
+  color: white;
+  background-color: black;
+  border-radius: 10px;
+}
+

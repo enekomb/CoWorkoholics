@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Stick&display=swap'); 
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.sliderContent{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    background-color: white;
+    padding-top: 5vw;
+    padding-bottom: 1vw;
+}
+
+.slideImg{
+    width: 500px;
+}
+
+.slide-holder{
+    flex-direction: row;
+}
+
+/* .text-container{
+    display: flex;
+    flex-direction: row;
+} */
