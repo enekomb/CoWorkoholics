@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { eventss } from "./Sacareventos.js";
+import { eventss } from "./EventFetcher.js";
 import { useEffect, useState } from "react";
 
 function Events() {
@@ -10,7 +10,6 @@ function Events() {
             .then((response) => response.json())
             .then((data) => setEvents(data));
     }, []);
-    console.log(eventss);
 }
 
 export default Events;

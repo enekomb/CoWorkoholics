@@ -7,7 +7,6 @@ router.get("/", function (request, response) {
         .find()
         .toArray(function (err, datos) {
             if (err != undefined) {
-                console.log(err);
                 response.send({ mensaje: "error: " + err });
             } else {
                 response.send(datos);
@@ -29,7 +28,6 @@ router.get("/now", function (request, response) {
         })
         .toArray(function (err, datos) {
             if (err != undefined) {
-                console.log(err);
                 response.send({ mensaje: "error: " + err });
             } else {
                 response.send(datos);
@@ -42,27 +40,20 @@ router.post("/", function (req, res) {
     let toInsert = req.body;
     db.collection("events").insertOne(toInsert, function (err, datos) {
         if (err != undefined) {
-            console.log(err);
-            res.send({ mensaje: "error: db no cargada" });
+            res.send({ message: "error: database not loaded" });
         } else {
-            console.log(datos);
-            console.log("Event register complete");
-            res.send({ mensaje: "Usuario registrado correctamente" });
+            res.send({ message: "Event registered successfully" });
         }
     });
 });
 router.delete("/", function (req, res) {
-    //mostrar perfiles
     let db = req.app.locals.db;
-    let toInsert = req.body;
-    db.collection("events").deleteOne(toInsert, function (err, datos) {
+    let toDelete = req.body;
+    db.collection("events").deleteOne(toDelete, function (err, datos) {
         if (err != undefined) {
-            console.log(err);
-            res.send({ mensaje: "error: db no cargada" });
+            res.send({ message: "error: database not loaded" });
         } else {
-            // console.log(datos);
-            console.log("productos mostrados");
-            res.send({ mensaje: "Usuario registrado correctamente" });
+            res.send({ message: "Event deleted successfully" });
         }
     });
 });

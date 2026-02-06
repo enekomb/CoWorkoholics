@@ -21,7 +21,7 @@ function AvailableRoom() {
       });
   }, []);
 
- function buscar (array , string){
+ function findInArray (array , string){
    let bool = false
       array.forEach(element => {
         if (element.room === string) {
@@ -41,7 +41,7 @@ function AvailableRoom() {
           <div className="map">
             <img className="mapEsqueleto" src={mapEsqueleto} alt="" />
             <svg
-              className="room-availableRoom room-availableRoomAzul" style={buscar( events, 'Room05')?{fill: "#ff6666"}:{fill: "#71ff71"}}
+              className="room-availableRoom room-availableRoomAzul" style={findInArray( events, 'Room05')?{fill: "#ff6666"}:{fill: "#71ff71"}}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 53.98 78.26"
             >
@@ -57,7 +57,7 @@ function AvailableRoom() {
               </g>
             </svg>
             <svg
-              className="room-availableRoom room-availableRoomRosaArriba" style={buscar( events, 'Room02')?{fill: "#ff6666"}:{fill: "#71ff71"}}
+              className="room-availableRoom room-availableRoomRosaArriba" style={findInArray( events, 'Room02')?{fill: "#ff6666"}:{fill: "#71ff71"}}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 53.45 76.23"
             >
@@ -70,7 +70,7 @@ function AvailableRoom() {
               </g>
             </svg>
             <svg
-              className="room-availableRoom room-availableRoomRosaDerecha" style={buscar( events, 'Room03')?{fill: "#ff6666"}:{fill: "#71ff71"}}
+              className="room-availableRoom room-availableRoomRosaDerecha" style={findInArray( events, 'Room03')?{fill: "#ff6666"}:{fill: "#71ff71"}}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 38.13 24.04"
             >
@@ -86,7 +86,7 @@ function AvailableRoom() {
               </g>
             </svg>
             <svg
-              className="room-availableRoom room-availableRoomRosaGrande" style={buscar( events, 'Room04')?{fill: "#ff6666"}:{fill: "#71ff71"}}
+              className="room-availableRoom room-availableRoomRosaGrande" style={findInArray( events, 'Room04')?{fill: "#ff6666"}:{fill: "#71ff71"}}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 122.23 71.06"
             >
@@ -102,7 +102,7 @@ function AvailableRoom() {
               </g>
             </svg>
             <svg
-              className="room-availableRoom room-availableRoomRosaIzquierda" style={buscar( events, 'Room01')?{fill: "#ff6666"}:{fill: "#71ff71"}}
+              className="room-availableRoom room-availableRoomRosaIzquierda" style={findInArray( events, 'Room01')?{fill: "#ff6666"}:{fill: "#71ff71"}}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 32.85 17.57"
             >
@@ -115,7 +115,7 @@ function AvailableRoom() {
               </g>
             </svg>
             <svg
-              className="room-availableRoom room-availableRoomVerde" style={buscar( events, 'Room06')?{fill: "#ff6666"}:{fill: "#71ff71"}}
+              className="room-availableRoom room-availableRoomVerde" style={findInArray( events, 'Room06')?{fill: "#ff6666"}:{fill: "#71ff71"}}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 53.83 45.49"
             >

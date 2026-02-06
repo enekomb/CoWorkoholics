@@ -24,13 +24,9 @@ function Events({ room }) {
             numMesIn = parseInt(inDate.value.getMonth() + 1);
         }
 
-        console.log(numMesIn);
-        console.log(numMesIn);
 
         if (numMesIn.toString().length < 2) {
             mesIn = "0" + numMesIn;
-            console.log(numMesIn);
-            console.log(mesIn);
         } else {
             mesIn = numMesIn;
         }
@@ -40,9 +36,7 @@ function Events({ room }) {
             numDayIn = inDate.value.getDate();
             if (numDayIn.toString().length < 2) {
                 DayIn = "0" + numDayIn;
-                console.log(numDayIn);
 
-                console.log(DayIn);
             } else {
                 DayIn = numDayIn;
             }
@@ -55,8 +49,6 @@ function Events({ room }) {
 
             if (numHour.toString().length < 2) {
                 Hour = "0" + numHour;
-                console.log(numHour);
-                console.log(Hour);
             } else {
                 Hour = numHour;
             }
@@ -65,12 +57,9 @@ function Events({ room }) {
         let numMinute;
         if (inHour.value !== undefined) {
             numMinute = inHour.value.getMinutes();
-            console.log(numMinute);
 
             if (numMinute.toString().length < 2) {
                 Minute = "0" + numMinute;
-                console.log(numMinute);
-                console.log(Minute);
             } else {
                 Minute = numMinute;
             }
@@ -79,12 +68,9 @@ function Events({ room }) {
         let numSecond;
         if (inHour.value !== undefined) {
             numSecond = inHour.value.getSeconds();
-            console.log(numSecond);
 
             if (numSecond.toString().length < 2) {
                 Second = "0" + numSecond;
-                console.log(numSecond);
-                console.log(Second);
             } else {
                 Second = numSecond;
             }
@@ -94,12 +80,9 @@ function Events({ room }) {
         let numoutHour;
         if (outHour.value !== undefined) {
             numoutHour = outHour.value.getHours();
-            console.log(numoutHour);
 
             if (numoutHour.toString().length < 2) {
                 outHouur = "0" + numoutHour;
-                console.log(numoutHour);
-                console.log(outHouur);
             } else {
                 outHouur = numoutHour;
             }
@@ -109,12 +92,9 @@ function Events({ room }) {
         let numoutMinute;
         if (outHour.value !== undefined) {
             numoutMinute = outHour.value.getMinutes();
-            console.log(numoutMinute);
 
             if (numoutMinute.toString().length < 2) {
                 outMinute = "0" + numoutMinute;
-                console.log(numoutMinute);
-                console.log(outMinute);
             } else {
                 outMinute = numoutMinute;
             }
@@ -150,7 +130,6 @@ function Events({ room }) {
                 email: usuario.email,
                 room: room
             };
-            console.log(objToBody);
 
             let body = JSON.stringify(objToBody);
 
@@ -162,11 +141,9 @@ function Events({ room }) {
                 body: body,
             })
                 .then(function (response) {
-                    console.log("primera .then de INSERT PRODUCTOS");
                     return response.json();
                 })
                 .then(function (response) {
-                    console.log("Segunda .then de INSERT PRODUCTOS: ");
                     swal(
                         "Good job!",
                         "Your book has been registered !",

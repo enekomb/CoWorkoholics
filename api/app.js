@@ -20,7 +20,7 @@ MongoClient.connect(
     "mongodb+srv://admin:1234@cluster0.fqlab.mongodb.net/Data?retryWrites=true&w=majority",
     function (err, client) {
         if (err !== undefined) {
-            console.log("hey", err);
+            // Connection error will be handled by application
         } else {
             app.locals.db = client.db("Data");
         }

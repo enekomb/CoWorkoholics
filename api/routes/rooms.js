@@ -7,7 +7,6 @@ router.get("/", function (request, response) {
         .find()
         .toArray(function (err, datos) {
             if (err != undefined) {
-                console.log(err);
                 response.send({ mensaje: "error: " + err });
             } else {
                 response.send(datos);
