@@ -9,20 +9,20 @@ function Footer() {
                     <b>worköholics_rooms</b>
                 </h3>
                 <div id="middle-content-footer">
-                    <div id="footer-description" class="middle-item">
+                    <div id="footer-description" className="middle-item">
                         <p>
                             We create digital experiences that thrill and
                             connect with the people. What we do passionate us.
                             We´re worköholics.
                         </p>
                     </div>
-                    <div id="footer-contact" class="middle-item">
+                    <div id="footer-contact" className="middle-item">
                         <p href="mailto:hello@worköholics.es">
                             hello@worköholics.es
                         </p>{" "}
                         <p href="tel:+34 944 059 957">+34 944 059 957</p>
                     </div>
-                    <div id="social-network" class="middle-item">
+                    <div id="social-network" className="middle-item">
                         <p>Instagram✓</p>
                         <p>LinkedIn✓</p>
                         <p>Twitter✓</p>

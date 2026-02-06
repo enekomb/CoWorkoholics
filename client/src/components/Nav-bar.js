@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { GoogleLogout } from "react-google-login";
 {/* <script src="js/cesta.js"></script> */}
 
 function Nav() {
@@ -31,10 +30,10 @@ function Nav() {
         <h1 id="title"><b>worköholics_rooms</b></h1>
       </div>
 
-      <div id="mySidepanel" class="sidepanel">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">
+      <div id="mySidepanel" className="sidepanel">
+        <button type="button" className="closebtn" onClick={closeNav}>
           ×
-        </a>
+        </button>
         <nav>
           <ul
             style={{ display: "flex", flexDirection: "row", listStyle: "none" }}
@@ -53,13 +52,6 @@ function Nav() {
             </li>
             <li style={{ margin: "10px" }}>
               <Link to="/events">events</Link>
-            </li>
-            <li style={{ marginLeft: "50vw", justifyContent: "flex-end" }}>
-              <GoogleLogout
-                clientId="2851563669-kk59qgtng6bspik28imaqla2aj0r7b6c.apps.googleusercontent.com"
-                buttonText="log out"
-                onLogoutSuccess={responseGoogle}
-              />
             </li>
           </ul>
         </nav>

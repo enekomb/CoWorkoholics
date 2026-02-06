@@ -1,5 +1,4 @@
-import React from "react";
-import { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "../App.css";
 import { DatePickerComponent } from "@syncfusion/ej2-react-calendars";
 import { TimePickerComponent } from "@syncfusion/ej2-react-calendars";

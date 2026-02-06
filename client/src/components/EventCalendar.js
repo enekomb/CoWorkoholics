@@ -19,7 +19,6 @@ function Calendar({ eventss }) {
     let [end, setEnd] = useState("");
     let [zoom, setZoom] = useState("");
     let [id, setId] = useState("");
-    let [gocal, setGocal] = useState("");
 
     function openModa(eventClickInfo) {
         setModal(true);
@@ -84,9 +83,8 @@ function Calendar({ eventss }) {
             bottom: "auto",
             width: "60%",
             height: "60%",
-            backgroundColor: "gray",
-            transform: "translate(-40%, -10%)",
             backgroundColor: "rgba(128, 128, 128, 0.603)",
+            transform: "translate(-40%, -10%)",
         },
     };
 
@@ -112,7 +110,7 @@ function Calendar({ eventss }) {
                 isOpen={modal}
                 onRequestClose={closeModal}
             >
-                <button class="close-button" onClick={closeModal}>
+            <button className="close-button" onClick={closeModal}>
                     close
                 </button>
                 <h1>Event: {title}</h1>

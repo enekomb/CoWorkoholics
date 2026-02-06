@@ -50,7 +50,7 @@ function AvailableRoom() {
               <g id="Capa_2" data-name="Capa 2">
                 <g id="Capa_7" data-name="Capa 7">
                   <polygon
-                    class="cls-1"
+                    className="cls-1"
                     points="0 0 0 78.25 53.98 78.25 53.98 10.34 28.91 10.34 29.04 0 0 0"
                   />
                 </g>
@@ -65,7 +65,7 @@ function AvailableRoom() {
               <title>Recurso 7</title>
               <g id="Capa_2" data-name="Capa 2">
                 <g id="Capa_3" data-name="Capa 3">
-                  <rect class="cls-1" width="53.45" height="76.23" />
+                  <rect className="cls-1" width="53.45" height="76.23" />
                 </g>
               </g>
             </svg>
@@ -79,7 +79,7 @@ function AvailableRoom() {
               <g id="Capa_2" data-name="Capa 2">
                 <g id="Capa_6" data-name="Capa 6">
                   <path
-                    class="cls-1"
+                    className="cls-1"
                     d="M0,0V17.57L15.49,24,38.13,11.62h0A11.62,11.62,0,0,0,26.51,0Z"
                   />
                 </g>
@@ -95,7 +95,7 @@ function AvailableRoom() {
               <g id="Capa_2" data-name="Capa 2">
                 <g id="Capa_5" data-name="Capa 5">
                   <polygon
-                    class="cls-1"
+                    className="cls-1"
                     points="0 0 122.23 0 122.23 54 113.89 54 113.89 71.06 71 71.06 71 54 0 53.91 0 0"
                   />
                 </g>
@@ -110,7 +110,7 @@ function AvailableRoom() {
               <title>Recurso 6</title>
               <g id="Capa_2" data-name="Capa 2">
                 <g id="Capa_4" data-name="Capa 4">
-                  <rect class="cls-1" width="32.85" height="17.57" />
+                  <rect className="cls-1" width="32.85" height="17.57" />
                 </g>
               </g>
             </svg>
@@ -123,7 +123,7 @@ function AvailableRoom() {
               <title>Recurso 2</title>
               <g id="Capa_2" data-name="Capa 2">
                 <g id="Capa_8" data-name="Capa 8">
-                  <path class="cls-1" d="M0,0H53.45s.85,45.49,0,45.49H0Z" />
+                  <path className="cls-1" d="M0,0H53.45s.85,45.49,0,45.49H0Z" />
                 </g>
               </g>
             </svg>
