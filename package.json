@@ -11,7 +11,9 @@
     "db:migrate": "cd api && npx prisma migrate dev",
     "db:studio": "cd api && npx prisma studio",
     "setup": "npm cache clean --force && npm run install-all && npm run db:init && npm run db:seed",
-    "quick-start": "npm cache clean --force && npm install --no-deprecation && cd api && npm install --no-deprecation && npx prisma generate && npx prisma migrate deploy && npm run db:seed && cd ../client && npm install --no-deprecation && cd .. && npm run dev"
+    "setup-api": "cd api && npm install --no-deprecation && npx prisma generate && npx prisma migrate deploy && npm run db:seed",
+    "setup-client": "cd client && npm install --no-deprecation",
+    "quick-start": "npm cache clean --force && npm install --no-deprecation && npm run setup-api && npm run setup-client && npm run dev"
   },
   "keywords": [
     "coworking",

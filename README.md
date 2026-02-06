@@ -116,6 +116,8 @@ This single command will:
 |---------|-------------|
 | `npm run quick-start` | **[NEW]** Complete setup: clean cache, install deps, init DB, seed, and start |
 | `npm run setup` | Install all dependencies and initialize database |
+| `npm run setup-api` | **[NEW]** Setup API: install deps, init DB, seed |
+| `npm run setup-client` | **[NEW]** Setup client: install deps with OpenSSL fix |
 | `npm run install-all` | Install dependencies for root, API, and client |
 | `npm run dev` | Run both API and client concurrently |
 | `npm run db:init` | **[NEW]** Generate Prisma client and run migrations |

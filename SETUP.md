@@ -182,6 +182,8 @@ CoWorkoholics/
 |--------|-------------|
 | `npm run quick-start` | Complete setup + start (recommended) |
 | `npm run setup` | Install dependencies + initialize DB |
+| `npm run setup-api` | Setup API: install, init DB, seed |
+| `npm run setup-client` | Setup client: install with OpenSSL fix |
 | `npm run install-all` | Install all dependencies |
 | `npm run dev` | Start API + client servers |
 | `npm run db:init` | Generate Prisma client + migrate |
@@ -217,11 +219,13 @@ npm test           # Run tests
 # Verify .env exists
 ls -la api/.env
 
-# If missing, create it:
-echo 'DATABASE_URL="file:./dev.db"' > api/.env
-echo 'PORT=5000' >> api/.env
-echo 'NODE_ENV=development' >> api/.env
-echo 'CLIENT_URL=http://localhost:3000' >> api/.env
+# If missing, create it (will overwrite if exists - backup first if needed):
+cat > api/.env << 'EOF'
+DATABASE_URL="file:./dev.db"
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:3000
+EOF
 
 # Then initialize
 npm run db:init
