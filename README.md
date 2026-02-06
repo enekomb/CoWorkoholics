@@ -44,10 +44,27 @@ Event (id, title, start, end, room, zoom, userId, roomId)
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ and npm
+- Node.js 18+ and npm (Tested with Node v24)
 - Git
 
-### Installation
+> **⚠️ Node v24 Compatibility**: This project uses legacy React Scripts (v4.0.3) which requires the `--openssl-legacy-provider` flag. This has been configured automatically in the scripts.
+
+### One-Command Setup (Recommended for Node v24)
+
+For a complete clean setup from scratch:
+```bash
+npm run quick-start
+```
+
+This single command will:
+1. Clean npm cache
+2. Install all dependencies (root, API, client)
+3. Generate Prisma client
+4. Run database migrations
+5. Seed the database with sample data
+6. Start both API and client servers
+
+### Manual Installation
 
 1. **Clone the repository**
    ```bash
@@ -62,13 +79,23 @@ Event (id, title, start, end, room, zoom, userId, roomId)
 
 3. **Set up environment variables**
    ```bash
-   cp api/.env.example api/.env
-   # Edit api/.env if needed (default values work for local development)
+   # The .env file is already created with default values
+   # To customize, edit api/.env if needed
+   cat api/.env  # View current configuration
+   ```
+
+   Default SQLite configuration in `api/.env`:
+   ```env
+   DATABASE_URL="file:./dev.db"
+   PORT=5000
+   NODE_ENV=development
+   CLIENT_URL=http://localhost:3000
    ```
 
 4. **Initialize the database**
    ```bash
-   npm run db:seed
+   npm run db:init    # Generate Prisma client and run migrations
+   npm run db:seed    # Seed with sample data
    ```
 
 5. **Start the development servers**
@@ -87,10 +114,15 @@ Event (id, title, start, end, room, zoom, userId, roomId)
 
 | Command | Description |
 |---------|-------------|
+| `npm run quick-start` | **[NEW]** Complete setup: clean cache, install deps, init DB, seed, and start |
+| `npm run setup` | Install all dependencies and initialize database |
+| `npm run setup-api` | **[NEW]** Setup API: install deps, init DB, seed |
+| `npm run setup-client` | **[NEW]** Setup client: install deps with OpenSSL fix |
 | `npm run install-all` | Install dependencies for root, API, and client |
 | `npm run dev` | Run both API and client concurrently |
+| `npm run db:init` | **[NEW]** Generate Prisma client and run migrations |
 | `npm run db:seed` | Seed the database with sample data |
-| `npm run db:migrate` | Run Prisma migrations |
+| `npm run db:migrate` | Run Prisma migrations in development mode |
 | `npm run db:studio` | Open Prisma Studio to view/edit database |
 
 ### API Scripts
@@ -205,6 +237,96 @@ CoWorkoholics/
 - `concurrently` for simultaneous dev server execution
 - Single command (`npm run dev`) to start entire stack
 - Consistent environment variable management
+
+### Challenge 4: Node.js v24 Compatibility
+
+**Problem**: Node.js v24 uses OpenSSL 3.0 which is incompatible with Webpack 4 (used in react-scripts 4.0.3), causing `ERR_OSSL_EVP_UNSUPPORTED` errors.
+
+**Solution**: 
+- Added `NODE_OPTIONS=--openssl-legacy-provider` to all React scripts
+- Configured cross-platform compatibility for Linux/WSL/Mac
+- Maintained legacy dependency versions to avoid breaking changes
+- Created automated setup scripts to simplify installation
+
+## 🔧 Troubleshooting
+
+### Issue 1: `Environment variable not found: DATABASE_URL`
+
+**Cause**: Prisma cannot find the `.env` file or DATABASE_URL variable.
+
+**Solution**:
+```bash
+# Ensure .env file exists in api/ directory
+ls -la api/.env
+
+# If missing, the file has been created with default values:
+# DATABASE_URL="file:./dev.db"
+
+# Initialize database before seeding
+npm run db:init
+npm run db:seed
+```
+
+### Issue 2: `ERR_OSSL_EVP_UNSUPPORTED` on React Start
+
+**Cause**: Node.js v24 uses OpenSSL 3.0 which is incompatible with Webpack 4.
+
+**Solution**: Already fixed in `client/package.json`. The start script now includes:
+```json
+"start": "NODE_OPTIONS=--openssl-legacy-provider react-scripts start"
+```
+
+To apply manually for a single session (Linux/WSL):
+```bash
+export NODE_OPTIONS=--openssl-legacy-provider
+npm run dev
+```
+
+### Issue 3: Prisma Client Not Generated
+
+**Cause**: Prisma client needs to be generated after installation.
+
+**Solution**:
+```bash
+cd api
+npx prisma generate
+npx prisma migrate deploy  # or: npx prisma migrate dev
+```
+
+### Issue 4: Database File Doesn't Exist
+
+**Cause**: SQLite database file hasn't been created yet.
+
+**Solution**:
+```bash
+# Run migrations to create the database file
+npm run db:init
+
+# Then seed with sample data
+npm run db:seed
+```
+
+### Issue 5: Port Already in Use
+
+**Cause**: Another process is using port 3000 or 5000.
+
+**Solution**:
+```bash
+# Find and kill the process using the port
+lsof -ti:3000 | xargs kill -9  # For React
+lsof -ti:5000 | xargs kill -9  # For API
+
+# Or change ports in .env files
+```
+
+### Issue 6: npm Deprecation Warnings
+
+**Cause**: Legacy dependencies with deprecated packages.
+
+**Solution**: Use the `quick-start` script which includes `--no-deprecation`:
+```bash
+npm run quick-start
+```
 
 ## 🔒 Security
 
