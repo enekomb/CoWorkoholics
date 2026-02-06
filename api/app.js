@@ -10,22 +10,14 @@ var usersRouter = require('./routes/users');
 var roomsRouter = require('./routes/rooms');
 var eventsRouter = require('./routes/events');
 
-const mongodb = require("mongodb");
+// Initialize Prisma Client
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
 
 var app = express();
 
-const MongoClient = mongodb.MongoClient;
-
-MongoClient.connect(
-    "mongodb+srv://admin:1234@cluster0.fqlab.mongodb.net/Data?retryWrites=true&w=majority",
-    function (err, client) {
-        if (err !== undefined) {
-            // Connection error will be handled by application
-        } else {
-            app.locals.db = client.db("Data");
-        }
-    }
-);
+// Make Prisma client available to routes
+app.locals.prisma = prisma;
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -57,6 +49,12 @@ app.use(function(err, req, res, next) {
   // render the error page
   res.status(err.status || 500);
   res.render('error');
+});
+
+// Graceful shutdown
+process.on('SIGINT', async () => {
+  await prisma.$disconnect();
+  process.exit(0);
 });
 
 module.exports = app;

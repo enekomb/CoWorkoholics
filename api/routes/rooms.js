@@ -1,17 +1,19 @@
 const express = require('express');
 const router = express.Router();
 
-router.get("/", function (request, response) {
-    let db = request.app.locals.db;
-    db.collection("rooms")
-        .find()
-        .toArray(function (err, datos) {
-            if (err != undefined) {
-                response.send({ mensaje: "error: " + err });
-            } else {
-                response.send(datos);
+// Get all rooms
+router.get("/", async function (request, response) {
+    try {
+        const prisma = request.app.locals.prisma;
+        const rooms = await prisma.room.findMany({
+            include: {
+                events: true
             }
         });
+        response.json(rooms);
+    } catch (err) {
+        response.status(500).json({ message: "error: " + err.message });
+    }
 });
 
 module.exports = router;

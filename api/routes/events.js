@@ -1,61 +1,88 @@
 const express = require("express");
 const router = express.Router();
 
-router.get("/", function (request, response) {
-    let db = request.app.locals.db;
-    db.collection("events")
-        .find()
-        .toArray(function (err, datos) {
-            if (err != undefined) {
-                response.send({ mensaje: "error: " + err });
-            } else {
-                response.send(datos);
+// Get all events
+router.get("/", async function (request, response) {
+    try {
+        const prisma = request.app.locals.prisma;
+        const events = await prisma.event.findMany({
+            include: {
+                user: true,
+                roomObj: true
             }
         });
-});
-router.get("/now", function (request, response) {
-    let db = request.app.locals.db;
-    let now =  new Date();
-    now=`${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}T${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
-    db.collection("events")
-        .find({
-            start: {
-                $lte: now
-            },
-            end: {
-                $gte:  now
-            }
-        })
-        .toArray(function (err, datos) {
-            if (err != undefined) {
-                response.send({ mensaje: "error: " + err });
-            } else {
-                response.send(datos);
-            }
-        });
+        response.json(events);
+    } catch (err) {
+        response.status(500).json({ message: "error: " + err.message });
+    }
 });
 
-router.post("/", function (req, res) {
-    let db = req.app.locals.db;
-    let toInsert = req.body;
-    db.collection("events").insertOne(toInsert, function (err, datos) {
-        if (err != undefined) {
-            res.send({ message: "error: database not loaded" });
-        } else {
-            res.send({ message: "Event registered successfully" });
-        }
-    });
+// Get current events (events happening now)
+router.get("/now", async function (request, response) {
+    try {
+        const prisma = request.app.locals.prisma;
+        const now = new Date();
+        
+        const events = await prisma.event.findMany({
+            where: {
+                start: {
+                    lte: now
+                },
+                end: {
+                    gte: now
+                }
+            },
+            include: {
+                user: true,
+                roomObj: true
+            }
+        });
+        response.json(events);
+    } catch (err) {
+        response.status(500).json({ message: "error: " + err.message });
+    }
 });
-router.delete("/", function (req, res) {
-    let db = req.app.locals.db;
-    let toDelete = req.body;
-    db.collection("events").deleteOne(toDelete, function (err, datos) {
-        if (err != undefined) {
-            res.send({ message: "error: database not loaded" });
-        } else {
-            res.send({ message: "Event deleted successfully" });
-        }
-    });
+
+// Create a new event
+router.post("/", async function (req, res) {
+    try {
+        const prisma = req.app.locals.prisma;
+        const eventData = req.body;
+        
+        const newEvent = await prisma.event.create({
+            data: {
+                title: eventData.title || "Meeting",
+                start: new Date(eventData.start),
+                end: new Date(eventData.end),
+                room: eventData.room,
+                zoom: eventData.zoom || null,
+                roomId: eventData.roomId ? parseInt(eventData.roomId) : null,
+                userId: eventData.userId ? parseInt(eventData.userId) : null
+            }
+        });
+        
+        res.json({ message: "Event registered successfully", event: newEvent });
+    } catch (err) {
+        res.status(500).json({ message: "error: database not loaded - " + err.message });
+    }
+});
+
+// Delete an event
+router.delete("/", async function (req, res) {
+    try {
+        const prisma = req.app.locals.prisma;
+        const { id } = req.body;
+        
+        await prisma.event.delete({
+            where: {
+                id: parseInt(id)
+            }
+        });
+        
+        res.json({ message: "Event deleted successfully" });
+    } catch (err) {
+        res.status(500).json({ message: "error: database not loaded - " + err.message });
+    }
 });
 
 module.exports = router;
