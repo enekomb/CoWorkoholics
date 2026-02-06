@@ -1,0 +1,24 @@
+{
+  "name": "coworkoholics",
+  "version": "1.0.0",
+  "description": "A modern coworking space management platform with room booking and calendar features",
+  "scripts": {
+    "install-all": "npm install && cd api && npm install && cd ../client && npm install",
+    "dev": "concurrently \"cd api && npm start\" \"cd client && npm start\"",
+    "start": "npm run dev",
+    "db:seed": "cd api && npm run db:seed",
+    "db:migrate": "cd api && npx prisma migrate dev",
+    "db:studio": "cd api && npx prisma studio"
+  },
+  "keywords": [
+    "coworking",
+    "room-booking",
+    "calendar",
+    "workspace-management"
+  ],
+  "author": "CoWorkoholics Team",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

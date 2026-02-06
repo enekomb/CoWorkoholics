@@ -63,11 +63,9 @@ function Calendar({ eventss }) {
             body: body,
         })
             .then(function (response) {
-                console.log("primera .then de INSERT PRODUCTOS");
                 return response.json();
             })
             .then(function (res) {
-                console.log("Segunda .then de INSERT PRODUCTOS: " + res);
             })
             .then(swal("Good job!", "Your book has been deleted !", "success"));
                  window.location.href = "http://localhost:3000/calendar";
