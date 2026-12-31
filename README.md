@@ -1,198 +1,91 @@
-# CoWorkoholics 🏢
+# CoWorkoholics
 
-[![License: ISC](https://img.shields.io/badge/License-ISC_2026-blue.svg)](https://opensource.org/licenses/ISC)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.16-000000.svg?logo=express&logoColor=white)](https://expressjs.com/)
-[![React](https://img.shields.io/badge/React-17.0.2-61DAFB.svg?logo=react&logoColor=black)](https://reactjs.org/)
-[![Prisma](https://img.shields.io/badge/Prisma-5.22-2D3748.svg?logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![SQLite](https://img.shields.io/badge/SQLite-3-003B57.svg?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+**Room booking for a real client, on the floor plan of the building.**
 
-> **CoWorkoholics** is a full‑stack coworking space management platform for real-time room booking, calendar-based scheduling, and visual floor‑plan exploration.
+CODE4JOBS · January 2022 · In a group, with [Alexander Uriarte Moreno](https://www.linkedin.com/in/alexander-uriarte-moreno/) and [Jon Herrera](https://www.linkedin.com/in/web-developer-desarrollo-jon-herrera/) · React, Node.js, Prisma, SQLite · In Spanish, Basque and English
 
-_Live demo: Coming soon._
+![The floor plan, with the free rooms in one colour and the busy ones in another](.github/cover.webp)
 
----
+## The client
 
-## 📘 Project Description
+This was not a made-up exercise: the bootcamp gave it to us with a real client, a shared workspace that wanted its rooms to be booked
+online.
 
-**CoWorkoholics** centralizes booking, availability, and event management for coworking spaces into a single product experience.  
-It combines a React SPA with a Node.js/Express API and a relational schema powered by Prisma + SQLite to deliver real-time availability, visual room selection, and calendar-driven workflows.
+## Booking on the floor plan
 
----
+Instead of a list of rooms, you start from the plan of the building. Press a room and you see its free slots in the calendar.
 
-## ✨ Key Features
+The part you cannot see is the one that matters most: two people can press “book” on the same room at once. The server checks that
+the slot is still free right when it saves, and only one gets in.
 
-- **Interactive Room Booking**: Visual floor plan with real-time room availability.
-- **Smart Calendar**: Monthly calendar with drag-and-drop style event management.
-- **Real-Time Availability**: Color-coded room status (available/occupied).
-- **Event Management**: Create, view, and delete booking events, including optional Zoom links.
-- **User Authentication**: Google Sign-In integration for a frictionless login flow.
-- **Responsive UI**: Mobile-friendly layout using Bootstrap 4 and custom CSS.
-- **Monorepo Developer Experience**: One command to install, migrate, seed, and start the whole stack.
+## Try it
 
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**
-  - **Framework**: React 17.0.2 with React Router v6
-  - **Calendars**: FullCalendar, Syncfusion EJ2, React DatePicker
-  - **UI Components**: React Modal, React Responsive Carousel
-  - **Styling**: Bootstrap 4, custom CSS modules
-  - **Authentication**: Google Sign-In
-  - **Notifications**: SweetAlert2
-
-- **Backend**
-  - **Runtime**: Node.js 18+ with Express 4.16
-  - **Database**: SQLite 3 with Prisma ORM 5.22
-  - **Security**: Helmet, CORS
-  - **Logging**: Morgan
-  - **Dev Tooling**: Nodemon, `concurrently`
-
-- **Database Model (High Level)**
-  - `User → Events` (1:N)
-  - `Room → Events` (1:N)
-  - `Event (id, title, start, end, room, zoom, userId, roomId)`
-
----
-
-## 🚀 Getting Started
-
-### ✅ Prerequisites
-
-- **Node.js** 18+ (tested with Node v24)
-- **npm**
-- **Git**
-
-> **Node v24 compatibility**: `react-scripts@4.0.3` requires `NODE_OPTIONS=--openssl-legacy-provider`.  
-> All React scripts are already configured with this flag.
-
-### ⚡ One-Command Setup (Recommended)
-
-For a clean end-to-end setup (install, migrate, seed, run):
+You only need [Docker](https://docs.docker.com/get-started/get-docker/): Docker Desktop on Windows and macOS, or Docker Engine on Linux.
 
 ```bash
-npm run quick-start
+git clone https://github.com/enekomb/CoWorkoholics.git
+cd CoWorkoholics
+docker compose up
 ```
 
-This will:
-1. Clean the npm cache.
-2. Install root, API, and client dependencies.
-3. Generate the Prisma client.
-4. Run database migrations.
-5. Seed the database with sample data.
-6. Start both the API and client dev servers.
+The first time it takes a few minutes. Then open <http://localhost:8080> and sign in with any name and email: there is no password. `docker compose down -v` deletes everything.
 
-### 🧩 Manual Installation
+## How overlaps are prevented
 
-1. **Clone the repository**
+Two meetings in the same room clash when each one starts before the other ends:
 
-   ```bash
-   git clone https://github.com/enekomb/CoWorkoholics.git
-   cd CoWorkoholics
-   ```
+```js
+{ roomId, start: { lt: end }, end: { gt: start } }
+```
 
-2. **Install all dependencies**
+A meeting that starts exactly when another ends does not clash. Bookings are processed one at a time, so checking that the
+slot is free and saving it work as a single step. This holds for one API process; with several, the rule would have to
+move into the database.
 
-   ```bash
-   npm run install-all
-   ```
+## Without Docker
 
-3. **Configure environment variables**
-
-   ```bash
-   # Default values are already provided in api/.env
-   cat api/.env
-   ```
-
-   Default SQLite configuration:
-
-   ```env
-   DATABASE_URL="file:./dev.db"
-   PORT=5000
-   NODE_ENV=development
-   CLIENT_URL=http://localhost:3000
-   ```
-
-4. **Initialize and seed the database**
-
-   ```bash
-   npm run db:init    # Generate Prisma client and run migrations
-   npm run db:seed    # Seed with sample data
-   ```
-
-5. **Start the development servers**
-
-   ```bash
-   npm run dev
-   ```
-
-   This runs:
-   - API at `http://localhost:5000`
-   - React client at `http://localhost:3000`
-
----
-
-## 🧩 Monorepo Scripts
-
-The root `package.json` exposes a set of scripts to orchestrate the API and client:
-
-| **Command**           | **Description**                                                                 |
-|-----------------------|---------------------------------------------------------------------------------|
-| `npm run quick-start` | Clean cache, install deps, init DB, seed, and start the full stack             |
-| `npm run setup`       | Install all dependencies and initialize the database                           |
-| `npm run setup-api`   | Install API deps, generate Prisma client, run migrations, and seed data        |
-| `npm run setup-client`| Install client deps with deprecation flags                                     |
-| `npm run install-all` | Install dependencies for root, API, and client                                 |
-| `npm run dev`         | Run API and client concurrently in development                                 |
-| `npm run db:init`     | Generate Prisma client and apply migrations                                    |
-| `npm run db:seed`     | Seed the database with sample data                                             |
-| `npm run db:migrate`  | Run Prisma migrations in development mode                                      |
-| `npm run db:studio`   | Open Prisma Studio for inspecting and editing the database                     |
-
-**API local scripts**
+Needs Node.js 20 or later.
 
 ```bash
-cd api
-npm start       # Start the API server with nodemon
-npm run db:seed # Seed the database with sample data
+npm run install-all
+cp api/.env.example api/.env      # then set COOKIE_SECRET: openssl rand -hex 32
+npm run db:init
+npm run dev                       # client on :3000, API on :5000
 ```
 
-**Client local scripts**
+Rooms and sample meetings are created when the API starts.
 
 ```bash
-cd client
-npm start       # Start the React dev server
-npm run build   # Build for production
-npm test        # Run tests
+cd api && npm test                # booking rules and the whole API, on a temporary database
 ```
 
+## API
+
+| Method              | Path                |                                   |
+| ------------------- | ------------------- | --------------------------------- |
+| GET                 | `/rooms`            | List rooms                        |
+| GET · POST · DELETE | `/users/session`    | Current user · sign in · sign out |
+| GET                 | `/events?from=&to=` | Meetings in a period (signed in)  |
+| POST                | `/events`           | Book a room (signed in)           |
+| DELETE              | `/events/:id`       | Cancel a booking (organiser only) |
+
+## The code
+
+```
+api/
+  source/     server: bookings, sessions and the rules of the office hours
+  prisma/     database
+  test/       tests of the rules and of the whole API
+client/src/   the plan, the calendar and the texts in the three languages
+docker/       how the containers start
+```
+
+## Pictures
+
+The illustration of the home page was drawn for this project. The [photo](https://commons.wikimedia.org/wiki/File:Plant_in_a_coworking_space_(Unsplash).jpg) is by Dan Gold, with the CC0 licence.
+
 ---
 
-## 🔭 Future Enhancements
+Since the bootcamp I have gone over it with the help of AI (Claude Code).
 
-- **Multi-site support**: Manage multiple coworking locations from a single dashboard.
-- **Advanced analytics**: Utilization heatmaps, revenue per room, and booking conversion funnels.
-- **Role-based access control**: Separate permissions for admins, operators, and members.
-- **Deeper integrations**: Calendar sync (Google/Microsoft), webhooks for CRM and billing systems.
-- **Production-ready security hardening**: Rate limiting, audit logging, and stricter CORS policies.
-
----
-
-## 📝 License
-
-This project is licensed under the **ISC License (2026)**.  
-See the `LICENSE` file in this repository for full details.
-
----
-
-## 🌐 Other Projects & Portfolio
-
-- **ComicSants** – Internal POS and inventory management system for hobby stores:  
-  `https://github.com/enekomb/ComicSants`
-- **GitHub Portfolio** – Explore more projects and case studies:  
-  `https://github.com/enekomb`
-
----
-
-**Made with ❤️ as part of the CoWorkoholics product suite.**
+[ISC](LICENSE) · Eneko Muñoz Bordona, with Alexander Uriarte Moreno and Jon Herrera
