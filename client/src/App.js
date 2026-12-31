@@ -1,34 +1,63 @@
-import NotFound from "./pages/error/NotFound";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/home";
-import Map from "./pages/rooms-map";
-import About from "./pages/about";
-import Calendar from "./pages/calendar";
-import Events from "./pages/events";
-import { useState, useEffect } from "react";
-import"./App.css"
-import AvailableRoom from "./pages/availableRooms";
+import { useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import { ToastProvider } from "./components/Toast";
+import { TEXTS } from "./i18n/texts";
+import useTranslate from "./i18n/useTranslate";
+import CalendarPage from "./pages/CalendarPage";
+import HomePage from "./pages/HomePage";
+import MapPage from "./pages/MapPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { SessionProvider, useSession } from "./session";
 
-function App() {
-    let [user, setUser] = useState(undefined);
-    useEffect(() => {
-    }, [user]);
-
+/** Pages for people who have signed in. Everyone else goes to the home page. */
+function PrivatePage({ children }) {
+  const translate = useTranslate();
+  const { user, isLoading } = useSession();
+  if (isLoading) {
     return (
-        <>
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/map" element={<Map />} />
-                    <Route path="/available" element={<AvailableRoom />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/calendar" element={<Calendar />} />
-                    <Route element={<Events user={user} setUser={setUser} />}/>
-                    <Route path="*" element={<NotFound />} />
-                </Routes>
-            </BrowserRouter>
-        </>
+      <p className="notice" role="status">
+        {translate(TEXTS.app.loading)}
+      </p>
     );
+  }
+  return user ? children : <Navigate to="/" replace />;
 }
 
-export default App;
+export default function App() {
+  const translate = useTranslate();
+  useEffect(() => {
+    document.title = translate(TEXTS.app.title);
+  });
+
+  return (
+    <SessionProvider>
+      <ToastProvider>
+        <BrowserRouter basename={process.env.PUBLIC_URL}>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route
+                path="/map"
+                element={
+                  <PrivatePage>
+                    <MapPage />
+                  </PrivatePage>
+                }
+              />
+              <Route
+                path="/calendar"
+                element={
+                  <PrivatePage>
+                    <CalendarPage />
+                  </PrivatePage>
+                }
+              />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Layout>
+        </BrowserRouter>
+      </ToastProvider>
+    </SessionProvider>
+  );
+}
