@@ -6,7 +6,6 @@ const { isSampleUser } = require("../sample-data");
 const { requireUser } = require("../session");
 
 const MAX_EVENTS = 1000;
-const MAX_PENDING_BOOKINGS = 10;
 const PRIVATE_TITLE = "Private booking"; // The client translates it.
 const INCLUDE_ORGANISER = { user: { select: { id: true, name: true, email: true } } };
 
@@ -61,13 +60,9 @@ router.post(
     const room = await database.room.findUnique({ where: { id: data.roomId } });
     if (!room) throw new RequestError(404, "checkForm", { fields: { room: "unknownRoom" } });
 
-    const pendingBookings = await database.event.count({
-      where: { userId: request.user.id, end: { gt: new Date() } },
-    });
-    if (pendingBookings >= MAX_PENDING_BOOKINGS) throw new RequestError(409, "tooManyBookings");
-
     const booking = { ...data, roomName: room.name, userId: request.user.id };
-    const { event, clash } = await bookIfFree(database, booking, INCLUDE_ORGANISER);
+    const { event, clash, isOverLimit } = await bookIfFree(database, booking, INCLUDE_ORGANISER);
+    if (isOverLimit) throw new RequestError(409, "tooManyBookings");
     if (clash) {
       throw new RequestError(409, "checkForm", {
         fields: { time: "alreadyBooked" },

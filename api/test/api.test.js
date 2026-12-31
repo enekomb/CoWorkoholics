@@ -15,6 +15,7 @@ const apiFolder = path.join(__dirname, "..");
 const prismaCommand = path.join(apiFolder, "node_modules/.bin/prisma");
 execFileSync(prismaCommand, ["migrate", "deploy"], { cwd: apiFolder, stdio: "ignore" });
 
+const { sign } = require("cookie-signature");
 const { PrismaClient } = require("@prisma/client");
 const { createApp } = require("../source/app");
 const { DAY, fromOfficeTime } = require("../source/rules/office-time");
@@ -79,6 +80,14 @@ async function createBooking(startTime, endTime, changes) {
     ...changes,
   };
 }
+
+test("a copy of an old session does not work", async () => {
+  const [, id] = decodeURIComponent(await signIn("ane")).match(/s:(\d+)\./);
+  const signCookie = (value) => `cw_session=${encodeURIComponent(`s:${sign(value, process.env.COOKIE_SECRET)}`)}`;
+  await assertStatus(200, "GET", "/events", { cookie: signCookie(`${id}.${Date.now() + DAY}`) });
+  await assertStatus(401, "GET", "/events", { cookie: signCookie(`${id}.${Date.now() - 1}`) });
+  await assertStatus(401, "GET", "/events", { cookie: signCookie(id) });
+});
 
 test("bookings cannot be seen or made without a session, or with a forged cookie", async () => {
   const body = await createBooking("10:00", "11:00");
@@ -157,16 +166,16 @@ test("what a visitor writes is not shown to the others", async () => {
   assert.equal(seenByOthers.organiser, null);
 });
 
-test("one person cannot fill the calendar", async () => {
+test("one person cannot fill the calendar, not even all at once", async () => {
   const cookie = await signIn("greedy");
-  const statuses = [];
+  const bodies = [];
   for (let hour = 8; hour < 19; hour++) {
     const day = new Date(Date.now() + 14 * DAY).toISOString().slice(0, 10);
     const start = fromOfficeTime(day, `${String(hour).padStart(2, "0")}:00`);
-    const body = await createBooking("08:00", "09:00", { start, end: new Date(start.getTime() + 3_600_000) });
-    statuses.push((await send("POST", "/events", { body, cookie })).status);
+    bodies.push(await createBooking("08:00", "09:00", { start, end: new Date(start.getTime() + 3_600_000) }));
   }
-  assert.deepEqual(statuses, [...Array(10).fill(201), 409]);
+  const responses = await Promise.all(bodies.map((body) => send("POST", "/events", { body, cookie })));
+  assert.deepEqual(responses.map(({ status }) => status).sort(), [...Array(10).fill(201), 409]);
 });
 
 test("errors are clear and hide the internal details", async () => {

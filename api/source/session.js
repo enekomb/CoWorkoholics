@@ -1,4 +1,4 @@
-// The session is the id of the person in a signed cookie that scripts cannot read.
+// The session is a signed cookie that scripts cannot read, with the id of the person and the date it ends: "7.1767225600000".
 const { DAY } = require("./rules/office-time");
 const { RequestError, catchErrors } = require("./http");
 
@@ -33,18 +33,24 @@ function rememberPerson(request, response, userId) {
 
 function startSession(request, response, userId) {
   rememberPerson(request, response, userId);
-  response.cookie(SESSION_COOKIE, String(userId), { ...COOKIE_OPTIONS, maxAge: SESSION_LENGTH });
+  const end = Date.now() + SESSION_LENGTH;
+  response.cookie(SESSION_COOKIE, `${userId}.${end}`, { ...COOKIE_OPTIONS, maxAge: SESSION_LENGTH });
 }
 
 function endSession(response) {
   response.clearCookie(SESSION_COOKIE, COOKIE_OPTIONS);
 }
 
+/** The browser deletes the cookie on time, but a copy of it would still arrive. */
+function readSession(request) {
+  const [id, end] = String(request.signedCookies[SESSION_COOKIE] || "").split(".").map(Number);
+  return Number.isInteger(id) && id > 0 && end > Date.now() ? id : null;
+}
+
 /** Leaves the person of the signed cookie in `request.user`, or null. */
 const loadUser = catchErrors(async (request, response, next) => {
-  const id = Number(request.signedCookies[SESSION_COOKIE]);
-  const isValidId = Number.isInteger(id) && id > 0;
-  request.user = isValidId ? await request.app.locals.database.user.findUnique({ where: { id } }) : null;
+  const id = readSession(request);
+  request.user = id ? await request.app.locals.database.user.findUnique({ where: { id } }) : null;
   next();
 });
 

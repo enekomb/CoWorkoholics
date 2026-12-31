@@ -30,6 +30,9 @@ docker compose up
 
 The first time it takes a few minutes. Then open <http://localhost:8080> and sign in with any name and email: there is no password. `docker compose down -v` deletes everything.
 
+Is port 8080 busy? `PORT=9090 docker compose up`. It is made to try it on your computer: before putting it on the internet, limit the
+requests that each visitor can make.
+
 ## How overlaps are prevented
 
 Two meetings in the same room clash when each one starts before the other ends:
@@ -44,7 +47,7 @@ move into the database.
 
 ## Without Docker
 
-Needs Node.js 20 or later.
+Needs Node.js 20 or later. On Windows, write it in [WSL](https://learn.microsoft.com/windows/wsl/install) or in Git Bash.
 
 ```bash
 npm run install-all
