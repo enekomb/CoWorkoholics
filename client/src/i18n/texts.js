@@ -248,6 +248,11 @@ export const TEXTS = {
       eu: "Zerbaitek huts egin du, saiatu berriro",
       en: "Something went wrong, try again",
     },
+    tooManyRequests: {
+      es: "Demasiados intentos seguidos, espera un minuto",
+      eu: "Saiakera gehiegi jarraian, itxaron minutu bat",
+      en: "Too many attempts in a row, wait a minute",
+    },
     signInNeeded: { es: "Entra para continuar", eu: "Sartu jarraitzeko", en: "Sign in to continue" },
     nameLength: {
       es: "Escribe tu nombre (de 2 a 60 letras)",
