@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BASE_PATH } from "./basePath";
 import Layout from "./components/Layout";
 import { ToastProvider } from "./components/Toast";
 import { TEXTS } from "./i18n/texts";
@@ -33,7 +34,7 @@ export default function App() {
   return (
     <SessionProvider>
       <ToastProvider>
-        <BrowserRouter basename={process.env.PUBLIC_URL}>
+        <BrowserRouter basename={BASE_PATH}>
           <Layout>
             <Routes>
               <Route path="/" element={<HomePage />} />

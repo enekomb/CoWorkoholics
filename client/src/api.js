@@ -1,3 +1,5 @@
+import { BASE_PATH } from "./basePath";
+
 export const SESSION_EXPIRED = "session-expired";
 
 /** `code` says what went wrong; `fields` has a code for each wrong field of a form. */
@@ -13,7 +15,7 @@ export class ApiError extends Error {
 async function request(path, { method = "GET", body } = {}) {
   let response;
   try {
-    response = await fetch(`${process.env.PUBLIC_URL}${path}`, {
+    response = await fetch(`${BASE_PATH}${path}`, {
       method,
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,

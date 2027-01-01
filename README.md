@@ -46,7 +46,7 @@ move into the database.
 
 ## Without Docker
 
-Needs Node.js 20 or later. On Windows, write it in [WSL](https://learn.microsoft.com/windows/wsl/install) or in Git Bash.
+Needs Node.js 22.12 or later. On Windows, write it in [WSL](https://learn.microsoft.com/windows/wsl/install) or in Git Bash.
 
 ```bash
 npm run install-all

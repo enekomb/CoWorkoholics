@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A modern coworking space management platform with room booking and calendar features",
   "scripts": {
-    "install-all": "npm install && npm --prefix api install && npm --prefix client install --legacy-peer-deps",
+    "install-all": "npm install && npm --prefix api install && npm --prefix client install",
     "dev": "concurrently \"cd api && npm start\" \"cd client && npm start\"",
     "start": "npm run dev",
     "db:init": "cd api && npx prisma generate && npx prisma migrate deploy",
